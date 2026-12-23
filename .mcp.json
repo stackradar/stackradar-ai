@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stackradar": {
+      "type": "http",
+      "url": "https://stackradar.com/mcp/v1"
+    }
+  }
+}

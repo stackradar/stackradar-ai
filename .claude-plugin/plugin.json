@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "stackradar",
+  "displayName": "StackRadar",
+  "version": "0.3.1",
+  "description": "Connects your coding agent to StackRadar, so it can use what StackRadar knows about your dependencies while it works on your code.",
+  "icon": "./assets/icon.png",
+  "author": { "name": "StackRadar", "url": "https://stackradar.com" },
+  "homepage": "https://stackradar.com",
+  "privacyPolicyUrl": "https://stackradar.com/privacy",
+  "repository": "https://github.com/stackradar/stackradar-ai",
+  "license": "Apache-2.0",
+  "keywords": ["stackradar", "mcp", "dependencies", "security", "vulnerabilities", "remediation"]
+}

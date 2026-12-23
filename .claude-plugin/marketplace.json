@@ -1,0 +1,12 @@
+{
+  "name": "stackradar",
+  "metadata": { "description": "StackRadar plugins for AI agents" },
+  "owner": { "name": "StackRadar" },
+  "plugins": [
+    {
+      "name": "stackradar",
+      "source": "./",
+      "description": "Connects your coding agent to StackRadar, so it can use what StackRadar knows about your dependencies while it works on your code."
+    }
+  ]
+}

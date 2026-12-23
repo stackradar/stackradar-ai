@@ -1,0 +1,9 @@
+# Local agent configuration
+CLAUDE.local.md
+AGENTS.override.md
+.claude/settings.local.json
+.claude/skills/
+/.agents/*
+!/.agents/plugins/
+/.agents/plugins/*
+!/.agents/plugins/marketplace.json

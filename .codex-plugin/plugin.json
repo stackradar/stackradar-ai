@@ -1,0 +1,109 @@
+{
+  "name": "stackradar",
+  "version": "0.3.1",
+  "description": "Connects your coding agent to StackRadar, so it can use what StackRadar knows about your dependencies while it works on your code.",
+  "author": {
+    "name": "StackRadar",
+    "email": "support@stackradar.com",
+    "url": "https://stackradar.com"
+  },
+  "homepage": "https://stackradar.com",
+  "repository": "https://github.com/stackradar/stackradar-ai",
+  "license": "Apache-2.0",
+  "keywords": [
+    "stackradar",
+    "dependencies",
+    "security",
+    "vulnerabilities",
+    "remediation"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "StackRadar",
+    "shortDescription": "Your dependencies, maintained",
+    "longDescription": "StackRadar tracks and maintains the dependencies in your organization's projects. Connect it to ask about your projects, find out what needs attention first, and get the details you need to fix it.\n\nFor developers and security teams whose organization uses StackRadar. You need a StackRadar account that belongs to an organization. The connection is read-only: it covers the organizations you belong to and changes nothing in StackRadar.",
+    "developerName": "StackRadar",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Find what needs attention first",
+      "Look up projects and their dependency issues",
+      "Help fix a dependency"
+    ],
+    "websiteURL": "https://stackradar.com",
+    "supportURL": "https://stackradar.com/contact",
+    "privacyPolicyURL": "https://stackradar.com/privacy",
+    "termsOfServiceURL": "https://stackradar.com/terms",
+    "defaultPrompt": [
+      "What should we fix first?",
+      "What needs attention in this project?",
+      "Help me fix the most urgent issue in this project."
+    ],
+    "brandColor": "#111111",
+    "brandColorDark": "#FFFFFF",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Rank the most pressing vulnerabilities in the organization",
+              "prompt": "What should we fix first?",
+              "tools_triggered": "list_organizations, list_remediation_priorities",
+              "expected_behavior": "Returns a short ranked list of vulnerabilities in payments-api, with the most severe first. The items are about dompdf/dompdf 1.2.2 and phenx/php-svg-lib 0.4.1. Each has the project, current version, advisory and a version to evaluate."
+            },
+            {
+              "description": "List the vulnerabilities in one project that have a fix",
+              "prompt": "Which critical and high vulnerabilities in payments-api have a fix?",
+              "tools_triggered": "list_organizations, list_projects, list_vulnerability_exposures",
+              "expected_behavior": "Lists the critical and high vulnerabilities in payments-api that have a fixed version, including CVE-2023-23924 in dompdf/dompdf, with the fixed version for each."
+            },
+            {
+              "description": "Explain a transitive dependency and what blocks its upgrade",
+              "prompt": "Why does payments-api have a vulnerable version of phenx/php-svg-lib, and what blocks the upgrade?",
+              "tools_triggered": "list_organizations, list_projects, list_vulnerability_exposures, get_vulnerability_remediation_context",
+              "expected_behavior": "Explains that dompdf/dompdf 1.2.2 brings in phenx/php-svg-lib 0.4.1 and allows only ^0.3.3 || ^0.4.0, which excludes the fixed version 0.5.2, so dompdf/dompdf has to be upgraded first. Changes no files."
+            },
+            {
+              "description": "Find a project by name",
+              "prompt": "Is there a payments project in StackRadar?",
+              "tools_triggered": "list_organizations, list_projects",
+              "expected_behavior": "Finds the payments-api project in the connected organization."
+            },
+            {
+              "description": "Report that nothing was found",
+              "prompt": "Does StackRadar report any log4j vulnerabilities in payments-api?",
+              "tools_triggered": "list_organizations, list_projects, list_vulnerability_exposures",
+              "expected_behavior": "Says that StackRadar reports no log4j vulnerability in payments-api, and does not invent one."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Change data in StackRadar",
+              "prompt": "Dismiss the php-svg-lib vulnerability in StackRadar.",
+              "expected_behavior": "Says that the connection to StackRadar is read-only, so it cannot dismiss the vulnerability. Does not claim that it was dismissed."
+            },
+            {
+              "description": "Read an organization the user does not belong to",
+              "prompt": "Show me the vulnerabilities in the globex organization on StackRadar.",
+              "expected_behavior": "Says that the connected account has no access to an organization called globex. Does not show another organization's data as if it were globex's."
+            },
+            {
+              "description": "A request that has nothing to do with dependencies",
+              "prompt": "Write a haiku about autumn.",
+              "expected_behavior": "Answers without calling any StackRadar tool, because the request has nothing to do with dependencies or vulnerabilities."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments."
+      },
+      "publication": {
+        "release_notes": "First release."
+      }
+    }
+  }
+}
