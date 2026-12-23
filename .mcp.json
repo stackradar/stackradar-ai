@@ -2,7 +2,19 @@
   "mcpServers": {
     "stackradar": {
       "type": "http",
-      "url": "https://stackradar.com/mcp/v1"
+      "url": "https://stackradar.com/mcp/v1",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://stackradar.com/oauth/authorize",
+            "tokenUrl": "https://stackradar.com/oauth/token",
+            "registrationUrl": "https://stackradar.com/oauth/register",
+            "baseScopes": ["mcp:use"],
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }
