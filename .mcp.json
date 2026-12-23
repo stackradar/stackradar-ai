@@ -10,6 +10,7 @@
             "authorizationUrl": "https://stackradar.com/oauth/authorize",
             "tokenUrl": "https://stackradar.com/oauth/token",
             "registrationUrl": "https://stackradar.com/oauth/register",
+            "resource": "https://stackradar.com/mcp/v1",
             "baseScopes": ["mcp:use"],
             "client": { "mode": "dcr" }
           }

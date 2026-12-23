@@ -1,6 +1,6 @@
 {
   "name": "stackradar",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Connects your coding agent to StackRadar, so it can use what StackRadar knows about your dependencies while it works on your code.",
   "author": {
     "name": "StackRadar",
